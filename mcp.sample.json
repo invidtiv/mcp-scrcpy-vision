@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "scrcpyVision": {
+      "command": "node",
+      "args": [
+        "./dist/index.js"
+      ],
+      "env": {
+        "SCRCPY_SERVER_PATH": "C:\\\\Tools\\\\scrcpy\\\\scrcpy-server",
+        "SCRCPY_SERVER_VERSION": "3.3.4"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "research_sessions": [
+    {
+      "id": "scrcpy-control-protocol-1735003200",
+      "technology": "Scrcpy Control Protocol",
+      "version": "2.x/3.x",
+      "timestamp": "2025-12-22T00:00:00Z",
+      "file": "scrcpy-control-protocol-2025-12-22.md",
+      "summary": "Complete binary protocol specification for scrcpy control socket communication including all 18 message types, binary packet formats, coordinate handling, fixed-point encoding, touch events, keyboard input, text injection, clipboard sync, UHID device control, and implementation details for v2.x/v3.x",
+      "topics": [
+        "Socket connection architecture",
+        "All 18 message types with binary formats",
+        "Touch event protocol (single and multi-touch)",
+        "Key event injection",
+        "Text injection",
+        "Scroll event handling",
+        "Position/coordinate mapping",
+        "Fixed-point number encoding (u16fp, i16fp)",
+        "Pressure and button handling",
+        "Clipboard synchronization",
+        "UHID virtual device creation",
+        "Display power control",
+        "String encoding (4-byte and 1-byte length prefixes)",
+        "Maximum message sizes",
+        "Pointer state management",
+        "Connection handshake",
+        "Error handling"
+      ],
+      "key_constants": {
+        "message_types": 18,
+        "max_control_message_size": 262144,
+        "max_text_length": 300,
+        "max_clipboard_length": 262136,
+        "max_pointers": 10,
+        "max_hid_data_size": 4096
+      },
+      "binary_formats_documented": [
+        "INJECT_KEYCODE (14 bytes)",
+        "INJECT_TEXT (variable, 4+ bytes)",
+        "INJECT_TOUCH_EVENT (32 bytes)",
+        "INJECT_SCROLL_EVENT (21 bytes)",
+        "BACK_OR_SCREEN_ON (2 bytes)",
+        "GET_CLIPBOARD (2 bytes)",
+        "SET_CLIPBOARD (variable, 14+ bytes)",
+        "SET_DISPLAY_POWER (2 bytes)",
+        "UHID_CREATE (variable)",
+        "UHID_INPUT (variable)",
+        "UHID_DESTROY (3 bytes)",
+        "START_APP (variable)",
+        "And 6 additional message types"
+      ],
+      "special_values_documented": {
+        "pointer_ids": [
+          "SC_POINTER_ID_MOUSE (-1 / 0xFFFFFFFFFFFFFFFF)",
+          "SC_POINTER_ID_GENERIC_FINGER (-2 / 0xFFFFFFFFFFFFFFFE)",
+          "SC_POINTER_ID_VIRTUAL_FINGER (-3 / 0xFFFFFFFFFFFFFFFD)"
+        ],
+        "touch_actions": 13,
+        "key_actions": 3,
+        "button_types": 8
+      },
+      "sources": [
+        "Server Java source: /server/src/main/java/com/genymobile/scrcpy/control/",
+        "Client C source: /app/src/control_msg.h and control_msg.c",
+        "Genymobile/scrcpy GitHub repository (master branch)",
+        "Latest commit: Jun 20, 2025 (scroll value range extension)"
+      ],
+      "implementation_ready": true,
+      "notes": "This is the complete, definitive protocol specification based on the official scrcpy source code. All message types are documented with exact binary layouts, byte offsets, data types, and encoding schemes. Ready for implementation in any language."
+    }
+  ]
+}
